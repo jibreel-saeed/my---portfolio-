@@ -74,26 +74,55 @@ if ("IntersectionObserver" in window && !prefersReducedMotion) {
   revealElements.forEach((element) => element.classList.add("is-visible"));
 }
 
+
 if (contactForm && formStatus) {
-  contactForm.addEventListener("submit", (event) => {
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const contactEmail = "";
-    if (!contactEmail) {
-      formStatus.textContent =
-        "Email isn't configured yet. Add your email address to the contactEmail value in script.js before publishing.";
+    const formData = new FormData(contactForm);
+
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+
+    if (!name || !email || !message) {
+      formStatus.textContent = "Please fill in all fields.";
       return;
     }
 
-    const formData = new FormData(contactForm);
-    const name = String(formData.get("name") || "").trim();
-    const senderEmail = String(formData.get("email") || "").trim();
-    const message = String(formData.get("message") || "").trim();
-    const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${senderEmail}\n\n${message}`,
-    );
+    const submitButton = contactForm.querySelector('[type="submit"]');
 
-    window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+    formStatus.textContent = "Sending your message...";
+
+    if (submitButton) submitButton.disabled = true;
+
+    try {
+      const response = await fetch(
+        "https://jibreel-portfolio-backend.onrender.com/api/contact",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ name, email, message }),
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Unable to send your message.");
+      }
+
+      formStatus.textContent = "Thank you! Your message has been sent.";
+      contactForm.reset();
+
+    } catch (error) {
+      formStatus.textContent =
+        error.message || "Something went wrong. Please try again.";
+
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
   });
 }
