@@ -755,6 +755,10 @@ p {
   transform: translateY(-4px);
 }
 
+.project-card + .project-card {
+  margin-top: 24px;
+}
+
 .js-ready .project-card.reveal.is-visible:hover {
   transform: translateY(-4px);
 }
@@ -922,6 +926,76 @@ p {
 
 .project-actions .button-primary {
   color: #070d19;
+}
+
+.support-visual {
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(56, 189, 248, 0.22), transparent 48%),
+    linear-gradient(145deg, #172b43, #0d1528);
+}
+
+.support-frame {
+  position: relative;
+  display: grid;
+  width: min(72%, 330px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  border-radius: 50%;
+}
+
+.support-ring {
+  position: absolute;
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  border-radius: 50%;
+  transform-origin: center;
+}
+
+.support-ring-outer {
+  inset: 10%;
+  animation: support-ring-clockwise 32s linear infinite;
+}
+
+.support-ring-inner {
+  inset: 24%;
+  border-style: dashed;
+  animation: support-ring-counterclockwise 22s linear infinite;
+}
+
+@keyframes support-ring-clockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes support-ring-counterclockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.support-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 34%;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(103, 232, 249, 0.38);
+  border-radius: 24%;
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.16), rgba(17, 27, 46, 0.86));
+  box-shadow: 0 0 38px rgba(34, 211, 238, 0.12);
+  color: #bae6fd;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 36px);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.support-label {
+  position: absolute;
+  bottom: 12%;
+  color: #9db2c9;
+  font-size: 8px;
+  letter-spacing: 0.18em;
 }
 
 .project-footer {
@@ -1530,6 +1604,10 @@ p {
     width: min(68vw, 250px);
   }
 
+  .support-frame {
+    width: min(68vw, 250px);
+  }
+
   .project-content {
     padding: 28px 22px;
   }
@@ -1619,6 +1697,7 @@ p {
 
   .art-orbit,
   .leaf-ring,
+  .support-ring,
   .art-glow,
   .art-monogram,
   .art-star {
